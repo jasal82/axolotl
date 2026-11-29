@@ -81,7 +81,7 @@ function setUI(mode){
   $('#bPause').hidden=mode!=='play';$('#mapbar').hidden=mode!=='map';
 }
 function titleScreen(){
-  G.mode='title';setUI('title');music('xmas');clearInput();
+  G.mode='title';setUI('title');music('title');musicWater(false);clearInput();
   const fsBtn=canFS()&&matchMedia('(pointer:coarse)').matches?'<button class="btn alt" data-a="fs">Vollbild</button>':'';
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!isStandalone();
   screenHTML(`<div class="logo"><span>Axel</span><small>der Axolotl</small></div>
@@ -136,13 +136,13 @@ function startLevel(idx){
 function beginLevel(idx){
   G.idx=idx;const d=LV[idx];L=buildLevel(d);P=newPlayer(2*TS,GY*TS);parts=[];G.lvShards=0;G.card=170;G.paused=false;G.hs=0;G.shake=0;G.bossIntro=0;
   G.levelStart={coins:G.coins,score:G.score};
-  hideScreen();G.mode='play';setUI('play');clearInput();music(L.th.music);updateCamera(true);iris('in');
+  hideScreen();G.mode='play';setUI('play');clearInput();music(L.th.music);musicWater(false);updateCamera(true);iris('in');
 }
 function respawn(){
   const cp=L.cp,got=G.lvShards,d=L.def;
   L=buildLevel(d);L.cp=cp;for(const s of L.shards)if(got&(1<<s.id))s.got=1;
   if(cp)for(const c of L.cps)if(c.x<=cp.x)c.on=true;
-  P=newPlayer(cp?cp.x-6:2*TS,cp?cp.y:GY*TS);parts=[];G.card=0;G.hs=0;music(L.th.music);updateCamera(true);iris('in');clearInput();
+  P=newPlayer(cp?cp.x-6:2*TS,cp?cp.y:GY*TS);parts=[];G.card=0;G.hs=0;music(L.th.music);musicWater(false);updateCamera(true);iris('in');clearInput();
 }
 function afterDeath(){
   iris('out',()=>{G.lives--;if(G.lives<=0){gameOver();return;}respawn();});
@@ -164,7 +164,7 @@ function finishLevel(){
   });
 }
 function endingScreen(){
-  G.mode='ending';setUI('ending');music('xmas');
+  G.mode='ending';setUI('ending');music('ending');
   let tot=0;for(let i=0;i<LV.length;i++){const m=SAVE.d.shards[i]||0;tot+=(m&1)+((m>>1)&1)+((m>>2)&1);}
   screenHTML(`<div class="logo small"><span>Ende</span></div><h2>Fröhliche Weihnachten!</h2><p>Du hast alle vier Zeitkristalle zurückgebracht.</p>
     <div class="stats"><div><span>Punkte</span><b>${G.score}</b></div><div><span>Kristallsplitter</span><b>${tot} / ${LV.length*3}</b></div></div>
@@ -212,7 +212,7 @@ function buildMap(){
 }
 function toMap(advance){
   if(!MAP.c)buildMap();
-  G.mode='map';setUI('map');hideScreen();music('map');clearInput();
+  G.mode='map';setUI('map');hideScreen();music('map');musicWater(false);clearInput();
   let cur=clamp(SAVE.d.cur||0,0,SAVE.d.unlocked);
   if(advance&&G.idx+1<=SAVE.d.unlocked&&G.idx+1<LV.length)cur=G.idx;
   MAP.cur=cur;MAP.ax=MAP.nodes[cur].x;MAP.ay=MAP.nodes[cur].y;MAP.path=[];
